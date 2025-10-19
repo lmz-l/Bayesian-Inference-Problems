@@ -1,0 +1,278 @@
+\documentclass{article}
+\usepackage{latexsym,amsfonts,amssymb,amsthm,amsmath}
+\usepackage[margin=0.5in]{geometry}
+\title{Bayesian Inference Problems}
+\author{Mingzhe Liu}
+
+\begin{document}
+
+
+\section*{Question 1}
+\[
+P(\text{Age 30-49} \mid \text{Used site}) = \frac{P(\text{Age 30-49 and Used site})}{P(\text{Used site})} = \frac{86}{225} \approx 0.382
+\]
+
+
+\section*{Question 2}
+\[
+P(\text{HIV} \mid \text{Third Positive}) = \frac{P(\text{Positive} \mid \text{HIV}) \times P(\text{HIV} \mid \text{Second Positive})}{P(\text{Positive})}
+\]
+
+\[
+P(\text{Positive}) = (0.93 \times 0.93) + (0.01 \times 0.07) = 0.8649 + 0.0007 = 0.8656
+\]
+
+\[
+P(\text{HIV} \mid \text{Third Positive}) = \frac{0.93 \times 0.93}{0.8656} = \frac{0.8649}{0.8656} \approx 0.9992
+\]
+
+
+\section*{Question 3}
+\subsection*{(a)}
+\begin{align*}
+P(y = k) &= \int_0^1 P(y = k \mid \theta) P(\theta) \, d\theta \\
+         &= \int_0^1 \binom{n}{k} \theta^k (1 - \theta)^{n - k} \, d\theta \\
+         &= \binom{n}{k} \int_0^1 \theta^k (1 - \theta)^{n - k} \, d\theta \\
+         &= \binom{n}{k} \frac{\Gamma(k + 1) \Gamma(n - k + 1)}{\Gamma(n + 2)} \\
+         &= \binom{n}{k} \cdot \frac{k! (n-k)!}{(n+1)!} \\
+         &= \frac{n!}{k! (n-k)!} \cdot \frac{k! (n-k)!}{(n+1)!} \\
+         &= \frac{1}{n+1}
+\end{align*}
+
+\subsection*{(b)}
+\[
+\text{Prior Mean} = \frac{\alpha}{\alpha + \beta}
+\]
+According to the conjugacy of beta prior, the posterior distribution is \( \text{Beta}( \alpha +y, \beta+n-y) \)
+\[
+\text{Posterior Mean} = \frac{\alpha + y}{\alpha + \beta + n}
+\]
+
+Let,
+\[
+\frac{\alpha + y}{\alpha + \beta + n} = \lambda \cdot \frac{\alpha}{\alpha + \beta} + (1 - \lambda) \cdot \frac{y}{n}
+\]
+
+% Equating both expressions for the posterior mean
+\[
+\frac{\alpha + y}{\alpha + \beta + n} = \lambda \cdot \frac{\alpha}{\alpha + \beta} + \frac{y}{n} - \lambda \cdot \frac{y}{n}
+\]
+
+\[
+\frac{\alpha + y}{\alpha + \beta + n} = \frac{y}{n} + \lambda \left( \frac{\alpha}{\alpha + \beta} - \frac{y}{n} \right)
+\]
+
+% Isolating lambda
+\[
+\frac{\alpha + y}{\alpha + \beta + n} - \frac{y}{n} = \lambda \left( \frac{\alpha}{\alpha + \beta} - \frac{y}{n} \right)
+\]
+
+% Simplifying the left side
+\[
+\frac{n\alpha - y\alpha}{(\alpha + \beta + n)n} = \lambda \left( \frac{\alpha}{\alpha + \beta} - \frac{y}{n} \right)
+\]
+
+\[
+\frac{\alpha (\alpha + \beta + n)}{(\alpha + \beta + n)n} = \lambda \left( \frac{\alpha}{\alpha + \beta} - \frac{y}{n} \right)
+\]
+
+% Lambda
+\[
+\lambda = \frac{\alpha + \beta}{\alpha + \beta + n}
+\]
+
+% Confirming lambda is Between 0 and 1
+\[
+0 < \frac{\alpha + \beta}{\alpha + \beta + n} < 1
+\]
+
+Since \(\lambda \in [0,1]\), 
+the posterior mean is the weighted average of \(\frac{\alpha}{\alpha+\beta}\) and \( \frac{y}{n} \). 
+So, the posterior mean lies between the prior mean \( \frac{\alpha}{\alpha+\beta} \) and the observed relative frequency of heads  \(\frac{y}{n}\).
+
+\subsection*{(c)}
+U(0,1) is also Beta(1,1).
+\[
+\text{Prior Variance} = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)} = \frac{1 \cdot 1}{(1 + 1)^2 \cdot (1 + 1 + 1)} = \frac{1}{12}
+\]
+\begin{align*}
+    
+\end{align*}
+\[
+\text{Posterior Variance} &= \frac{(1 + y)(1 + n - y)}{(2 + n)^2 \cdot (3 + n)} \\
+&= \left(\frac{1 + y}{2 + n}\right) \left(\frac{1 + n - y}{2 + n}\right) \left(\frac{1}{3 + n}\right)
+\]
+\end{align*}
+\[
+\frac{1 + y}{2 + n} + \frac{1 + n - y}{2 + n} = \frac{(1 + y) + (1 + n - y)}{2 + n} = \frac{2 + n}{2 + n} = 1
+\]
+
+\[
+\left(\frac{1 + y}{2 + n}\right) \left(\frac{1 + n - y}{2 + n}\right) \leq \frac{1}{4}
+\]
+
+\[
+\frac{1}{3 + n} \leq \frac{1}{3},    \forall n \geq 1.
+\]
+So,
+\[
+\text{Posterior Variance} = \left(\frac{1 + y}{2 + n}\right) \left(\frac{1 + n - y}{2 + n}\right) \left(\frac{1}{3 + n}\right) < \frac{1}{4} \cdot \frac{1}{3} = \frac{1}{12}
+\]
+
+\[
+\text{Posterior Variance} < \frac{1}{12} = \text{Prior Variance}
+\]
+\subsection*{(d)}
+% Prior distribution
+\[
+\text{Prior: } \theta \sim \text{Beta}(0.1, 0.1)
+\]
+
+% Prior variance
+\[
+\text{Prior Variance} = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)} = \frac{0.1 \times 0.1}{(0.1 + 0.1)^2 \times (0.1 + 0.1 + 1)} = \frac{0.01}{0.04 \times 1.2} = \frac{0.01}{0.048} \approx 0.2083
+\]
+
+For,
+\[
+y = 5, \, n = 10
+\]
+
+% Posterior distribution
+\[
+\text{Posterior: } \theta \mid y \sim \text{Beta}(5.1, 5.1)
+\]
+
+% Posterior variance
+\[
+\text{Posterior Variance} = \frac{(5.1)(5.1)}{(5.1 + 5.1)^2 (5.1 + 5.1 + 1)} = \frac{5.1 \times 5.1}{(10.2)^2 \times 11.2}
+ = \frac{26.01}{104.04 \times 11.2} = \frac{26.01}{1165.248} \approx 0.0223
+\]
+
+\section*{Question 4}
+\subsection*{(a)}
+\[
+\frac{\alpha}{\alpha+\beta}= 0.6
+\]
+\[
+\frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}= 0.3^2=0.09
+\]
+
+<<fig.width=5, fig.height=5>>=
+mean<- 0.6     
+variance <- 0.3^2 
+alpha_prior <- mean * ((mean * (1 - mean)) / variance - 1)
+beta_prior <- (1 - mean) * ((mean * (1 - mean)) / variance - 1)
+
+alpha_prior
+beta_prior
+
+curve(dbeta(x, alpha_prior, beta_prior), from = 0, to = 1, 
+      xlab = "x", ylab = "Density", 
+      main = paste("Beta Density (alpha =", round(alpha_prior, 2), ", beta =", round(beta_prior, 2), ")"),
+      col = "blue", lwd = 2)
+@
+
+\alpha = 1, \beta= 0.67
+
+\subsection*{(b)}
+
+<<fig.width=4, fig.height=4>>=
+n <- 1000
+x <- 0.65 * n
+
+alpha_posterior <- alpha_prior + x
+beta_posterior <- beta_prior + n - x
+
+posterior_mean <- alpha_posterior / (alpha_posterior + beta_posterior)
+posterior_variance <- (alpha_posterior * beta_posterior) / 
+                      ((alpha_posterior + beta_posterior)^2 * (alpha_posterior + beta_posterior + 1))
+
+posterior_mean
+posterior_variance
+
+curve(dbeta(x, alpha_posterior, beta_posterior), from = 0, to = 1, 
+      xlab = "theta", ylab = "Density", 
+      main = paste("Posterior Density (alpha =", round(alpha_posterior, 2), 
+                   ", beta =", round(beta_posterior, 2), ")"),
+      col = "blue", lwd = 2)
+
+@
+
+The posterior mean is 0.6499, and the posterior variance is 0.000227.
+
+\subsection*{(c)}
+For Beta(1,1)
+<<>>=
+n <- 1000
+x <- 0.65 * n
+
+alpha_prior <- 1
+beta_prior <- 1
+
+alpha_posterior <- alpha_prior + x
+beta_posterior <- beta_prior + n - x
+
+posterior_mean <- alpha_posterior / (alpha_posterior + beta_posterior)
+posterior_variance <- (alpha_posterior * beta_posterior) /
+                      ((alpha_posterior + beta_posterior)^2 * (alpha_posterior + beta_posterior + 1))
+
+posterior_mean
+posterior_variance
+
+@
+
+For Beta(2,2)
+<<>>=
+alpha_prior <- 2
+beta_prior <- 2
+
+alpha_posterior <- alpha_prior + x
+beta_posterior <- beta_prior + n - x
+
+posterior_mean <- alpha_posterior / (alpha_posterior + beta_posterior)
+posterior_variance <- (alpha_posterior * beta_posterior) /
+                      ((alpha_posterior + beta_posterior)^2 * (alpha_posterior + beta_posterior + 1))
+
+cat("Posterior Mean:", posterior_mean, "\n")
+cat("Posterior Variance:", posterior_variance, "\n")
+
+@
+For Beta(100,10)
+<<>>=
+alpha_prior <- 100
+beta_prior <- 10
+
+alpha_posterior <- alpha_prior + x
+beta_posterior <- beta_prior + n - x
+
+posterior_mean <- alpha_posterior / (alpha_posterior + beta_posterior)
+posterior_variance <- (alpha_posterior * beta_posterior) /
+                      ((alpha_posterior + beta_posterior)^2 * (alpha_posterior + beta_posterior + 1))
+
+posterior_mean 
+posterior_variance 
+@
+
+\begin{align*}
+\text{Beta}(1,1): & \\
+\text{Mean} &= 0.5, \quad \text{Variance} = \frac{1}{12} \approx 0.0833 \\[10pt]
+\text{Beta}(2,2): & \\
+\text{Mean} &= 0.5, \quad \text{Variance} = \frac{1}{20} = 0.05 \\[10pt]
+\text{Beta}(100,10): & \\
+\text{Mean} &= \frac{100}{110} \approx 0.9091, \quad \text{Variance} = \frac{1000}{1343100} \approx 0.000744
+\end{align*}
+
+\begin{align*}
+\text{Beta}(651,351): & \\
+\text{Posterior Mean} &= 0.6497, \quad \text{Posterior Variance} = 0.000226909 \\[10pt]
+\text{Beta}(652,352): & \\
+\text{Posterior Mean} &= 0.6494, \quad \text{Posterior Variance} = 0.0002265462 \\[10pt]
+\text{Beta}(750,36): & \\
+\text{Posterior Mean} &= 0.6757, \quad \text{Posterior Variance} = 0.000197244
+\end{align*}
+
+
+According to the result, stronger prior distribution will affect the posterior mean and the posterior variance. High prior mean will make the posterior mean close to prior, and low prior variance will lower posterior variance.
+
+\end{document}
